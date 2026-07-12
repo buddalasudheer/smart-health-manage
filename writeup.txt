@@ -1,0 +1,181 @@
+
+================================================================
+       SMART PERSONAL HEALTH MANAGEMENT SYSTEM
+           Java OOP Semester Project
+       Submitted by: Student 1, Student 2
+================================================================
+
+
+================================================================
+PAGE 1 — INTRODUCTION & REQUIREMENTS
+================================================================
+
+INTRODUCTION
+------------
+The Smart Personal Health Management System is a console-based
+Java application that helps users manage their daily medicines,
+track health records, and generate health reports. The system
+supports multiple users on a single machine, where each user
+registers, logs in, and manages their own private data. All data
+is stored persistently using Java File Handling in CSV format.
+
+The project solves a real-world problem — people forget to take
+medicines, lose track of health routines, and have no simple way
+to monitor their own health. This application provides a clean,
+structured solution built entirely using core Java OOP concepts.
+
+
+OBJECTIVES
+----------
+- Build a modular Java application demonstrating all OOP principles
+- Implement Collections, Exception Handling, and File Handling practically
+- Design the system to support future GUI or database upgrades
+  without restructuring core logic
+
+
+FUNCTIONAL REQUIREMENTS
+-----------------------
+Module                  Key Features
+-----------             ------------------------------------------------
+User Management         Register, Login, Logout, View & Update Profile
+Medicine Management     Add, View, Search, Update, Delete, Mark as Taken
+Reminder System         View Today's, Pending, and Missed Medicines
+Health Tracker          Record Water Intake & Notes, View History
+Reports                 Daily, Weekly, Monthly Reports saved to CSV and console
+
+
+CONSTRAINTS & ASSUMPTIONS
+--------------------------
+- Pure Java only — no Spring Boot, JDBC, or external libraries
+- Console interface only, no GUI
+- Reminders are displayed on demand, not triggered in real time
+- Data stored in local CSV files inside the project data/ folder
+
+
+================================================================
+PAGE 2 — SYSTEM DESIGN & OOP
+================================================================
+
+ARCHITECTURE
+------------
+The application follows a clean 3-layer architecture:
+
+  Presentation Layer   →   menu/ package (console input/output only)
+          ↓
+  Business Logic Layer →   service/ package (all rules and logic)
+          ↓
+  Storage Layer        →   storage/ package (CSV file read/write only)
+
+Each layer is independent. The storage layer can be swapped with
+a database and the menu layer can be replaced with a GUI without
+touching business logic.
+
+
+PACKAGE STRUCTURE
+-----------------
+src/
+├── main/      → Entry point
+├── model/     → Data classes
+├── service/   → Business logic
+├── storage/   → File I/O
+├── menu/      → Console menus
+└── utils/     → Helpers
+
+data/
+├── users.csv
+├── medicines.csv
+├── health.csv
+└── reports.csv
+
+
+OOP PRINCIPLES APPLIED
+-----------------------
+Principle           Application
+-----------         ------------------------------------------------
+Encapsulation       All model classes have private fields with getters/setters
+Abstraction         Repository<T> interface defines contract for all storage classes
+Polymorphism        All storage classes implement Repository<T> interchangeably
+Inheritance         Common base structure shared across model classes
+Collections         ArrayList used throughout services to manage data in memory
+Exception Handling  All file operations and inputs wrapped in try-catch blocks
+File Handling       CSV files managed via BufferedReader and BufferedWriter
+
+
+CORE CLASSES
+------------
+Class                                       Package     Purpose
+-----------                                 -------     -------------------------
+User, Medicine, HealthRecord, Report        model       Data containers
+UserService, MedicineService, ReportService service     Business logic
+UserStorage, MedicineStorage, HealthStorage storage     CSV file operations
+IdGenerator, DateUtils, Validator,AppSession utils      Shared helpers
+
+
+================================================================
+PAGE 3 — IMPLEMENTATION PLAN & FUTURE SCOPE
+================================================================
+
+IMPLEMENTATION MILESTONES
+--------------------------
+Milestone   Deliverable
+---------   -------------------------------------------------------
+M1          Project setup, folder structure, Git repository
+M2          All model classes with full encapsulation
+M3          Utility classes — IdGenerator, DateUtils, Validator, AppSession
+M4          Storage layer — all CSV read/write classes
+M5          User Module — Register, Login, Profile
+M6          Medicine Module — Full CRUD and Mark as Taken
+M7          Reminder Module — Today's, Pending, Missed
+M8          Health Tracker — Record and View entries
+M9          Reports Module — Generate and save all report types
+M10         Final integration, testing, and documentation
+
+
+CONSOLE NAVIGATION
+------------------
+Welcome Screen
+    ├── 1. Login
+    ├── 2. Register
+    └── 0. Exit
+
+Main Dashboard (after login)
+    ├── 1. Medicine Manager
+    ├── 2. Reminders
+    ├── 3. Health Tracker
+    ├── 4. Reports
+    ├── 5. My Profile
+    └── 0. Logout
+
+
+TECHNOLOGY STACK
+----------------
+Component           Details
+---------           ----------------------------------------
+Language            Java JDK 17+
+Interface           Console / Terminal
+Storage             CSV Files via Java File Handling
+Version Control     Git + GitHub
+Architecture        3-Layer (Presentation, Business, Storage)
+
+
+TEAM RESPONSIBILITIES
+---------------------
+Member      Modules
+--------    -------------------------------------------------------
+Student 1   User Module, Medicine Module, Storage Layer, Utils
+Student 2   Reminder Module, Health Tracker, Reports, Console Menus
+
+
+FUTURE SCOPE
+------------
+- GUI       Menu layer replaced with Swing or JavaFX,
+            no changes to service layer
+- Database  Storage classes replaced with JDBC implementations
+            via Repository<T> interface
+- REST API  Service classes reused directly in a Spring Boot application
+
+
+================================================================
+  Java Object-Oriented Programming — Semester Project
+  Data stored locally. No external libraries or frameworks used.
+================================================================
